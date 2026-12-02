@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost and Found</title>
+  <meta name="description" content="Report, search and claim lost belongings on campus.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h13l13 13-12 12L4 16z" fill="currentColor" stroke="#0e0e10" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="2.5" fill="#fff"/></svg>
+        <span>Lost &amp; Found</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#browse" data-nav="browse">Browse</a>
+        <a href="#report" data-nav="report">Report</a>
+        <a href="#activity" data-nav="activity">My activity</a>
+        <a href="#admin" data-nav="admin">Admin <b class="badge" id="adminBadge" hidden></b></a>
+        <button class="btn btn-ghost" id="userBtn" type="button">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HOME -->
+    <section class="view" data-view="home">
+      <div class="hero-zone">
+        <div class="wrap hero">
+          <div class="hero-text">
+            <h1 class="hero-title" aria-label="Lost it? Let’s get it back.">
+              <span class="line" aria-hidden="true"><span style="--n:0">Lost it?</span></span>
+              <span class="line" aria-hidden="true"><span style="--n:1">Let’s get</span></span>
+              <span class="line" aria-hidden="true"><span style="--n:2">it back.</span></span>
+            </h1>
+            <p class="lead">Report what you lost or found, search every listing on campus and claim what is yours.</p>
+            <form class="hero-search" id="heroSearch" role="search">
+              <label class="sr" for="heroQ">Search items</label>
+              <input id="heroQ" type="search" placeholder="Try “calculator” or “library”">
+              <button class="btn" type="submit">Search</button>
+            </form>
+            <div class="hero-actions">
+              <a class="btn btn-lost" href="#report/lost">I lost something</a>
+              <a class="btn btn-found" href="#report/found">I found something</a>
+            </div>
+          </div>
+
+          <div class="collage" id="collage">
+            <div class="stickers" aria-hidden="true">
+              <img class="stk s1" src="assets/items/electronics.svg" alt="">
+              <img class="stk s2" src="assets/items/bag.svg" alt="">
+              <img class="stk s3" src="assets/items/keys.svg" alt="">
+              <img class="stk s4" src="assets/items/id-card.svg" alt="">
+              <img class="stk s5" src="assets/items/bottle.svg" alt="">
+              <img class="stk s6" src="assets/items/sparkle.svg" alt="">
+              <img class="stk s7" src="assets/items/sparkle.svg" alt="">
+            </div>
+            <div class="ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#circ" textLength="272" lengthAdjust="spacing">report it ✦ claim it ✦ get it back ✦ </textPath></text></svg>
+            </div>
+            <div class="ticket-slot" id="heroTag"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+      <div class="wrap">
+        <dl class="stats" id="homeStats"></dl>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head">
+          <h2>Recently reported</h2>
+          <a href="#browse">See all items</a>
+        </div>
+        <div class="grid" id="recentGrid"></div>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head"><h2>Browse by category</h2></div>
+        <div class="cats" id="cats"></div>
+      </div>
+
+      <div class="band">
+        <div class="wrap block">
+          <h2>How an item gets home</h2>
+          <ol class="steps">
+            <li class="reveal"><h3>Report it</h3><p>Describe what you lost or found, with the place and date.</p></li>
+            <li class="reveal"><h3>Admin reviews</h3><p>A campus administrator checks the report before it is listed.</p></li>
+            <li class="reveal"><h3>Owner claims it</h3><p>The owner gives details only they would know.</p></li>
+            <li class="reveal"><h3>Item is returned</h3><p>The admin verifies the claim, hands the item over and records it.</p></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="cta">
+          <h2>Found something? Hand it in.</h2>
+          <p>Someone is looking for it right now. Report it and an admin will list it.</p>
+          <div class="cta-actions">
+            <a class="btn" href="#report/found">Report a found item</a>
+            <a class="btn" href="#browse">Search the listings</a>
+          </div>
+          <img class="cta-stk a" src="assets/items/keys.svg" alt="">
+          <img class="cta-stk b" src="assets/items/id-card.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- BROWSE -->
+    <section class="view" data-view="browse" hidden>
+      <div class="wrap page">
+        <header class="page-banner">
+          <div><h1>Browse items</h1><p>Every approved report on campus. Filter by category, place or date.</p></div>
+          <img class="banner-stk" src="assets/items/bag.svg" alt="">
+        </header>
+        <form class="filters" id="filters" role="search">
+          <label class="f-wide">Search
+            <input type="search" name="q" placeholder="Name, description or reference number">
+          </label>
+          <label>Type
+            <select name="type"><option value="">Lost and found</option><option value="lost">Lost</option><option value="found">Found</option></select>
+          </label>
+          <label>Category<select name="category" data-options="categories" data-all="All categories"></select></label>
+          <label>Location<select name="location" data-options="locations" data-all="All locations"></select></label>
+          <label>From date<input type="date" name="from"></label>
+          <label>To date<input type="date" name="to"></label>
+          <label>Sort by
+            <select name="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name A to Z</option></select>
+          </label>
+          <label class="check"><input type="checkbox" name="returned"> Show returned items</label>
+          <button class="btn btn-ghost" type="reset">Clear filters</button>
+        </form>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="grid" id="browseGrid"></div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view" data-view="report" hidden>
+      <div class="wrap page narrow">
+        <header class="page-banner">
+          <div><h1>Report an item</h1><p>An administrator reviews every report before it appears in the listings.</p></div>
+          <img class="banner-stk" src="assets/items/book.svg" alt="">
+        </header>
+        <form class="panel form" id="reportForm" novalidate>
+          <fieldset class="segmented">
+            <legend class="sr">What happened?</legend>
+            <label><input type="radio" name="type" value="lost" checked><span>I lost an item</span></label>
+            <label><input type="radio" name="type" value="found"><span>I found an item</span></label>
+          </fieldset>
+          <label class="full">Item name<input name="title" required maxlength="60" placeholder="Black water bottle"></label>
+          <label>Category<select name="category" required data-options="categories" data-all="Choose a category"></select></label>
+          <label><span data-text="location">Where did you last see it?</span><select name="location" required data-options="locations" data-all="Choose a location"></select></label>
+          <label><span data-text="date">Date lost</span><input type="date" name="date" required></label>
+          <label>Colour (optional)<input name="colour" maxlength="30"></label>
+          <label class="full">Public description<textarea name="description" required rows="3" maxlength="400" placeholder="General details anyone can see"></textarea></label>
+          <label class="full">Private identifying detail
+            <textarea name="secret" required rows="2" maxlength="300" placeholder="A scratch, sticker, serial number or what is inside"></textarea>
+            <small>Only administrators see this. They use it to verify ownership, so leave it out of the public description.</small>
+          </label>
+          <label class="full" data-found-only hidden>Where is the item now?<input name="holding" maxlength="80" placeholder="Handed to the security desk"></label>
+          <label class="full">Photo (optional)
+            <input type="file" name="photo" accept="image/*">
+            <small data-photo-note>The photo is public. Cover ID numbers and other personal details.</small>
+          </label>
+          <div class="preview full" id="photoPreview" hidden><img alt="Selected photo preview"><button type="button" class="btn btn-ghost" id="removePhoto">Remove photo</button></div>
+          <p class="error full" role="alert" hidden></p>
+          <button class="btn full" type="submit">Send report</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="view" data-view="activity" hidden>
+      <div class="wrap page">
+        <header class="page-banner">
+          <div><h1>My activity</h1><p>Track your reports and claims, and see when something is ready to collect.</p></div>
+          <img class="banner-stk" src="assets/items/id-card.svg" alt="">
+        </header>
+        <div id="activity"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="view" data-view="admin" hidden>
+      <div class="wrap page" id="admin"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>Campus Lost &amp; Found Management System</p>
+      <p>Demo version: data is saved only in this browser.</p>
+      <button class="link" id="helpBtn" type="button">How to use this site</button>
+    </div>
+    <p class="wordmark" aria-hidden="true">Lost &amp; Found</p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body"></div>
+  </dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript><p class="wrap">Turn on JavaScript to use this website.</p></noscript>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
